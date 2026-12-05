@@ -104,5 +104,3 @@ If time runs short, put success criteria 1, 3, 4 and 5 first.
 ## Credits
 
 The device photos come from Wikimedia Commons, each under its own license listed in [`seed/images/CREDITS.md`](seed/images/CREDITS.md). The cover image is AI-generated. AgentWorks is by its own authors at https://github.com/the-khiem7/AgentWorks.
-# take-ownership
-# take-ownership
