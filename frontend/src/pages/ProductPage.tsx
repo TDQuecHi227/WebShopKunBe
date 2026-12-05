@@ -19,7 +19,7 @@ export default function ProductPage() {
   useEffect(() => {
     if (!id) return
     setLoading(true)
-    getProduct(id)
+    getProduct(Number(id))
       .then(setProduct)
       .catch(() => navigate('/'))
       .finally(() => setLoading(false))

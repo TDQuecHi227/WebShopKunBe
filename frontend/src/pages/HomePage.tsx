@@ -17,7 +17,7 @@ const CATEGORIES: { value: Category | ''; label: string }[] = [
 type SortKey = '' | 'price_asc' | 'price_desc' | 'battery_asc' | 'battery_desc'
 
 export default function HomePage() {
-  const [products, setProducts] = useState<Product[]>([])
+  const [allProducts, setAllProducts] = useState<Product[]>([])
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState<Category | ''>('')
   const [grade, setGrade] = useState<Grade | ''>('')
@@ -30,11 +30,20 @@ export default function HomePage() {
       search: search || undefined,
       category: category || undefined,
       grade: grade || undefined,
-      sort: sort || undefined,
     })
-      .then(setProducts)
+      .then(setAllProducts)
       .finally(() => setLoading(false))
-  }, [search, category, grade, sort])
+  }, [search, category, grade])
+
+  // Client-side sort since backend doesn't support it
+  const products = [...allProducts].sort((a, b) => {
+    if (!sort) return 0
+    if (sort === 'price_asc') return a.price - b.price
+    if (sort === 'price_desc') return b.price - a.price
+    if (sort === 'battery_asc') return (a.battery || 0) - (b.battery || 0)
+    if (sort === 'battery_desc') return (b.battery || 0) - (a.battery || 0)
+    return 0
+  })
 
   return (
     <div className="page">

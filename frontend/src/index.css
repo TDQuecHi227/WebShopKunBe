@@ -127,3 +127,38 @@ img {
   font-size: 0.85rem;
   margin-top: 0.25rem;
 }
+
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1.5px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--color-panel);
+  color: var(--color-text);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+input.error, select.error, textarea.error {
+  border-color: var(--color-highlight);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+table {
+  font-family: inherit;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-body);
+}

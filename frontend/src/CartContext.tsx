@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 
 export interface CartItem {
-  product_id: string
+  product_id: number
   name: string
   price: number
   quantity: number
@@ -12,8 +12,8 @@ export interface CartItem {
 interface CartContextValue {
   items: CartItem[]
   addItem: (item: Omit<CartItem, 'quantity'>) => void
-  updateQuantity: (product_id: string, quantity: number) => void
-  removeItem: (product_id: string) => void
+  updateQuantity: (product_id: number, quantity: number) => void
+  removeItem: (product_id: number) => void
   clearCart: () => void
   totalCount: number
 }
@@ -49,7 +49,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
   }
 
-  function updateQuantity(product_id: string, quantity: number) {
+  function updateQuantity(product_id: number, quantity: number) {
     if (quantity <= 0) {
       removeItem(product_id)
       return
@@ -59,7 +59,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     )
   }
 
-  function removeItem(product_id: string) {
+  function removeItem(product_id: number) {
     setItems(prev => prev.filter(i => i.product_id !== product_id))
   }
 
