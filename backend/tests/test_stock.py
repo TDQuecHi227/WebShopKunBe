@@ -65,9 +65,10 @@ class TestValidateCart:
         """Valid cart passes validation."""
         # Mock product class
         class MockProduct:
-            def __init__(self, id, stock):
+            def __init__(self, id, stock, name="Product"):
                 self.id = id
                 self.stock = stock
+                self.name = name
         
         products = [MockProduct(1, 10), MockProduct(2, 5)]
         cart_items = [
@@ -82,11 +83,12 @@ class TestValidateCart:
     def test_cart_with_out_of_stock_item(self):
         """Cart with out of stock item fails validation."""
         class MockProduct:
-            def __init__(self, id, stock):
+            def __init__(self, id, stock, name="Product"):
                 self.id = id
                 self.stock = stock
+                self.name = name
         
-        products = [MockProduct(1, 10), MockProduct(2, 0)]
+        products = [MockProduct(1, 10), MockProduct(2, 0, "Out of Stock Product")]
         cart_items = [
             {"product_id": 2, "quantity": 1}
         ]
@@ -114,9 +116,10 @@ class TestValidateCart:
     def test_cart_with_invalid_product_id(self):
         """Cart with invalid product ID fails validation."""
         class MockProduct:
-            def __init__(self, id, stock):
+            def __init__(self, id, stock, name="Product"):
                 self.id = id
                 self.stock = stock
+                self.name = name
         
         products = [MockProduct(1, 10)]
         cart_items = [
